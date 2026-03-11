@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siva Narayana Reddy · Portfolio (updated)</title>
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0c1a 0%, #1a1f35 50%, #1f2742 100%);
+      min-height: 100vh;
+      color: #eef2ff;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main smooth container */
+    .portfolio-wrapper {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: rgba(18, 22, 48, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(173, 150, 255, 0.15);
+      border: 1px solid rgba(130, 140, 255, 0.2);
+    }
+
+    /* navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .logo-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #c0b7ff, #a689ff, #6dd5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-name span {
+      font-weight: 300;
+      color: #b0b9ff;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      cursor: pointer;
+    }
+
+    .nav-links a {
+      color: #d3dcff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      border-bottom-color: #9f93ff;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* all sections */
+    .section {
+      display: none;
+      animation: fade 0.3s ease;
+    }
+
+    .section.active-section {
+      display: block;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0.3; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* section headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 0 2rem 0;
+    }
+
+    .section-head h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e6e9ff, #b1bdff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-head i {
+      font-size: 2.3rem;
+      color: #8193ff;
+      background: #1d2342;
+      padding: 0.6rem;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #5372ff66;
+    }
+
+    /* home specific */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .home-name {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to right, #ffffff, #cfc6ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.4rem;
+    }
+
+    .home-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #b9cbff;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    .home-intro {
+      font-size: 1.2rem;
+      color: #cdd6ff;
+      max-width: 90%;
+      margin-bottom: 2rem;
+      background: rgba(10, 15, 35, 0.5);
+      padding: 1.5rem 2rem;
+      border-radius: 2rem;
+      border-left: 6px solid #5f7bff;
+      backdrop-filter: blur(4px);
+    }
+
+    .profile-photo-placeholder {
+      width: 300px;
+      height: 300px;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      background: linear-gradient(145deg, #3f4b9e, #231b50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: 0 30px 40px -10px black;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-photo-placeholder i {
+      font-size: 8rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* about card */
+    .about-card {
+      background: rgba(12, 17, 37, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      border: 1px solid #353b70;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 1.15rem;
+      color: #d2dcff;
+    }
+
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .interest-tags span {
+      background: #20294e;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      border: 1px solid #5d70c9;
+      color: #cedaff;
+    }
+
+    .edu-brief {
+      background: #0d1230;
+      border-radius: 2rem;
+      padding: 1.8rem;
+    }
+
+    .edu-brief h3 {
+      color: #b3aeff;
+      margin-bottom: 1rem;
+      font-size: 1.7rem;
+    }
+
+    .edu-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .edu-item i {
+      font-size: 1.6rem;
+      color: #6082ff;
+    }
+
+    /* skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-card {
+      background: rgba(20, 27, 54, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1.5rem;
+      border-radius: 2rem;
+      border: 1px solid #2e3a73;
+      transition: 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      background: #1d2653;
+      border-color: #8d9eff;
+    }
+
+    .skill-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 1.5rem;
+      color: #bbcbff;
+      border-bottom: 2px dashed #565e9e;
+      padding-bottom: 0.8rem;
+    }
+
+    .skill-card ul {
+      list-style: none;
+    }
+
+    .skill-card li {
+      margin-bottom: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-card li i {
+      color: #7894ff;
+      width: 1.8rem;
+      font-size: 1.4rem;
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-item {
+      background: rgba(10, 15, 36, 0.8);
+      backdrop-filter: blur(5px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #344184;
+      transition: 0.2s;
+    }
+
+    .project-item:hover {
+      border-color: #9daaff;
+      box-shadow: 0 20px 30px -10px #020617;
+    }
+
+    .project-item h3 {
+      font-size: 1.8rem;
+      color: #d2daff;
+      margin-bottom: 1rem;
+    }
+
+    .project-description {
+      color: #b7c2f0;
+      margin: 1rem 0;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.3rem 0;
+    }
+
+    .project-tech span {
+      background: #202c5c;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid #5f73cf;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .project-links a {
+      color: white;
+      background: #2a3170;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid #737ef0;
+      transition: 0.2s;
+    }
+
+    .project-links a:hover {
+      background: #3a48a5;
+      border-color: #b3baff;
+    }
+
+    /* github & cert */
+    .github-card {
+      background: linear-gradient(125deg, #10153b, #080c28);
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2rem 0;
+      border: 1px solid #495bb5;
+    }
+
+    .github-card a {
+      background: #293488;
+      color: white;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      border: 1px solid #8295ff;
+    }
+
+    .cert-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.8rem 0;
+    }
+
+    .cert-item {
+      background: #0f1740;
+      border-radius: 40px;
+      padding: 0.7rem 2rem 0.7rem 1.5rem;
+      border: 1px solid #6172d0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    /* resume box */
+    .resume-box {
+      background: #0a1030;
+      border-radius: 3rem;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      border: 1px solid #4d60c6;
+      margin: 2rem 0;
+    }
+
+    .resume-box .btn {
+      background: #3450cf;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+      border: 1px solid #a7b1ff;
+    }
+
+    /* contact grid - with bigger email */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      background: rgba(7, 11, 29, 0.7);
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.2rem;
+      background: #151e47;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #6371cb;
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      width: 2.2rem;
+      color: #a6b2ff;
+    }
+
+    .contact-item a {
+      color: white;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    /* special styling for email to make it BIG */
+    .contact-item.big-email {
+      font-size: 1.6rem;
+      padding: 1.4rem 2.2rem;
+      background: #1f2b62;
+      border: 2px solid #8a9cff;
+      grid-column: span 2;  /* make it wider on large screens */
+    }
+
+    .contact-item.big-email i {
+      font-size: 2.4rem;
+    }
+
+    .footer-note {
+      margin-top: 4rem;
+      text-align: center;
+      color: #9ba7e0;
+      border-top: 1px solid #303a70;
+      padding-top: 2rem;
+    }
+
+    @media (max-width: 800px) {
+      .portfolio-wrapper { padding: 1.8rem; }
+      .home-grid { grid-template-columns: 1fr; }
+      .about-card { grid-template-columns: 1fr; }
+      .nav-bar { flex-direction: column; align-items: start; }
+      .contact-item.big-email { grid-column: span 1; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="portfolio-wrapper">
+
+  <!-- navigation with clickable links (home, about, skills, projects, resume, contact) -->
+  <div class="nav-bar">
+    <div class="logo-name">Siva Narayana Reddy Buchupalli <span></span></div>
+    <div class="nav-links">
+      <a class="nav-link active-link" data-target="home">Home</a>
+      <a class="nav-link" data-target="about">About</a>
+      <a class="nav-link" data-target="skills">Skills</a>
+      <a class="nav-link" data-target="projects">Projects</a>
+      <a class="nav-link" data-target="resume">Resume</a>
+      <a class="nav-link" data-target="contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- **************  SECTIONS ************** -->
+
+  <!-- HOME section (active by default) -->
+  <section id="home-section" class="section active-section">
+    <div class="home-grid">
+      <div>
+        <div class="home-name">Siva Narayana Reddy Buchupalli</div>
+        <div class="home-title">Java Full Stack Trainee</div>
+        <div class="home-intro">
+          <i class="fas fa-quote-left" style="opacity:0.6; margin-right:6px;"></i>
+          Results-driven Java Developer Trainee with knowledge in Core Java, Web Technologies, and Database Management. Proven ability to design scalable applications using Java, HTML, CSS, JavaScript, SQL. SDLC methodologies and Java Web Applications.
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1.2rem;">
+          <i class="fas fa-map-pin" style="color:#8698ff;"></i> <span>Bengaluru, India</span>   <!-- updated location -->
+        </div>
+      </div>
+      <div class="profile-photo-placeholder">
+        <i>SNR</i>
+      </div>
+    </div>
+    <!-- extra home hint -->
+    <div style="margin-top: 2rem; background: #0d1635; padding: 1.5rem; border-radius: 2rem; border:1px solid #446;">
+      <p><i class="fas fa-arrow-right" style="color:#8a9cff;"></i>  currently training at Nimblix Technologies(opc) Pvt Ltd</p>
+    </div>
+  </section>
+
+  <!-- ABOUT section -->
+  <section id="about-section" class="section">
+    <div class="section-head"><i class="fas fa-user-circle"></i><h2>About Me</h2></div>
+    <div class="about-card">
+      <div class="about-text">
+        <p><strong>Brief background:</strong> I'm currently a Java Full Stack Trainee at Codogan It Solutions (since June 2025). Previously earned Bachelor of Engineering (CSE) from Dr.M.G.R. Educational And Research Institute, Chennai with CGPA 8.43.</p>
+        <p><strong>Career objective:</strong> To secure a challenging Java developer position where I can leverage my skills in Core Java, web technologies, and databases to build efficient, scalable software solutions and continuously grow with the organization.</p>
+        <div><strong>🔍 Areas of interest:</strong></div>
+        <div class="interest-tags">
+          <span>Backend Architecture</span> <span>Cloud Integration</span> <span>Full Stack Dev</span> <span>System Design</span> <span>Database optimization</span>
+        </div>
+      </div>
+      <div class="edu-brief">
+        <h3><i class="fas fa-graduation-cap" style="margin-right:10px;"></i>Education</h3>
+        <div class="edu-item"><i class="fas fa-university"></i><div><strong>B.Tech Computer Science And Engineering</strong><br>Dr.M.G.R. Educational And Research Institute, Chennai<br>CGPA 8.41 (2021–2025)</div></div>
+        <div class="edu-item"><i class="fas fa-school"></i><div><strong>Intermediate Education</strong><br>Sri Chaitanaya Junior College<br>Percentage –90%</div></div>
+        <div class="edu-item"><i class="fas fa-school"></i><div><strong>SSC<br></strong>Zp High School<br>Percentage-92%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS section -->
+  <section id="skills-section" class="section">
+    <div class="section-head"><i class="fas fa-code"></i><h2>Technical Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card"><h3>Languages</h3><ul><li><i class="fab fa-java"></i> Java (Core, advanced)</li><li><i class="fas fa-code"></i> JavaScript</li><li><i class="fas fa-database"></i> SQL</li></ul></div>
+      <div class="skill-card"><h3>Frameworks</h3><ul><li><i class="fas fa-layer-group"></i> Hibernate</li><li><i class="fas fa-cubes"></i> JDBC</li><li><i class="fas fa-bold"></i> Bootstrap5</li><li><i class="fas fa-server"></i> JSP / Servlets</li></ul></div>
+      <div class="skill-card"><h3>Databases</h3><ul><li><i class="fas fa-database"></i> MySQL</li><li><i class="fas fa-cloud"></i> JDBC (connectivity)</li><li><i class="fas fa-table"></i> Hibernate ORM</li></ul></div>
+      <div class="skill-card"><h3>Tools & more</h3><ul><li><i class="fab fa-github"></i> GitHub / Vercel</li><li><i class="fas fa-eclipse"></i> Eclipse IDE</li><li><i class="fas fa-globe"></i> HTML5/CSS3</li><li><i class="fas fa-project-diagram"></i> MVC architecture</li></ul></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS section (updated: Hospital Management System & E-commerce added) -->
+  <section id="projects-section" class="section">
+    <div class="section-head"><i class="fas fa-laptop-code"></i><h2>Projects</h2></div>
+    <div class="projects-grid">
+      <!-- Hospital Management System (new) -->
+      <div class="project-item">
+        <h3>🏥 Hospital Management System</h3>
+        <div class="project-description">Comprehensive web application to manage patient records, doctor appointments, billing, and pharmacy. Includes role-based access for admin, doctors, and receptionists. Built with MVC architecture.</div>
+        <div class="project-tech"><span>Java</span><span>JSP</span><span>Servlets</span><span>JDBC</span><span>MySQL</span><span>Bootstrap</span></div>
+        <div class="project-links"><a href="https://github.com/Sivanaryanareddy123/Hospital-Management-System"><i class="fab fa-github"></i> GitHub</a><a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+      </div>
+      <!-- E-commerce Site (new) -->
+      <div class="project-item">
+        <h3>🛒 E-commerce Site</h3>
+        <div class="project-description">Full-stack e-commerce platform with product catalog, shopping cart, user authentication, and order management. Integrated payment gateway simulation and admin dashboard.</div>
+        <div class="project-tech"><span>Java</span><span>Spring Boot</span><span>Hibernate</span><span>MySQL</span><span>React</span><span>Bootstrap</span></div>
+        <div class="project-links"><a href="https://github.com/Sivanaryanareddy123/E-Commerce-Project"><i class="fab fa-github"></i> GitHub</a><a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+      </div>
+      <!-- Bank Management System (existing) -->
+      <div class="project-item">
+        <h3>🏦 Bank Management System</h3>
+        <div class="project-description">Console-based app implementing encapsulation, inheritance, polymorphism. Customer management, deposits, withdrawals, overdraft validation. Used HashMap & JDBC for data storage/retrieval.</div>
+        <div class="project-tech"><span>Java</span><span>JDBC</span><span>MySQL</span><span>HashMap</span></div>
+        <div class="project-links"><a href="#"><i class="fab fa-github"></i> GitHub</a><a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+      </div>
+      <!-- Employee Management System (existing) -->
+      <div class="project-item">
+        <h3>👥 Employee Management System</h3>
+        <div class="project-description">Web-based role-based admin/employee system. Secure login, session tracking, admin can CRUD employees. MVC architecture, servlets, JSP.</div>
+        <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>Java</span><span>JSP</span><span>JDBC</span><span>SQL</span></div>
+        <div class="project-links"><a href="https://github.com/Sivanaryanareddy123/Employee-Management-System-Using-SpringBoot"><i class="fab fa-github"></i> GitHub</a><a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+      </div>
+    </div>
+    <!-- GitHub card -->
+    <div class="github-card" style="margin-top:2rem;">
+      <div><h3 style="font-size:2rem; color:#d3d6ff;">github.com/Sivanarayanareddy123</h3><p style="color:#b2baff;"><i class="fas fa-star"></i> Repositories: HospitalManagement, Ecommerce, BankManagement, EmployeeMS</p></div>
+      <a href="https://github.com/Sivanaryanareddy123" target="_blank"><i class="fab fa-github"></i> View GitHub</a>
+    </div>
+    <!-- certifications -->
+    <div style="margin-top:2rem;">
+      <div class="section-head" style="margin-bottom:1rem;"><i class="fas fa-certificate"></i><h3 style="font-size:2rem;">Certifications</h3></div>
+      <div class="cert-grid">
+        <div class="cert-item"><i class="fab fa-microsoft"></i> Microsoft Power Platform & Cybersecurity</div>
+        <div class="cert-item"><i class="fas fa-university"></i> NPTEL: Database Management Systems</div>
+        <div class="cert-item"><i class="fab fa-hackerrank"></i> Java (Basics) - HackerRank</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME section (downloadable) -->
+  <section id="resume-section" class="section">
+    <div class="section-head"><i class="fas fa-file-pdf"></i><h2>Resume</h2></div>
+    <div class="resume-box">
+      <span style="font-size:1.4rem; font-weight:500;"><i class="fas fa-download"></i> Download my detailed CV (PDF)</span>
+      <!-- actual download link (sample PDF) -->
+      <a href="Siva_Narayana_Reddy_Resume.pdf" class="btn" download="Siva_Narayana_Reddy_Resume.pdf"><i class="fas fa-file-pdf"></i> Siva_Narayana_Resume.pdf</a>
+    </div>
+    <p style="color:#b0bdff; margin-top:1rem;"><i class="fas fa-info-circle"></i> Includes education, experience, projects & certifications.</p>
+  </section>
+
+  <!-- CONTACT section (big email, LinkedIn opens profile) -->
+  <section id="contact-section" class="section">
+    <div class="section-head"><i class="fas fa-address-card"></i><h2>Contact</h2></div>
+    <div class="contact-grid">
+      <!-- big email item -->
+      <div class="contact-item big-email">
+        <i class="fas fa-envelope"></i> 
+        <a href="mailto:sivanarayanareddybuchupalli@gmail.com" style="font-size:1.4rem;">sivanarayanareddybuchupalli@gmail.com</a>
+      </div>
+      <!-- LinkedIn with actual profile link (updated) -->
+      <div class="contact-item">
+        <i class="fab fa-linkedin"></i> 
+        <a href="https://www.linkedin.com/in/buchupalli-siva-narayana-reddy" target="_blank">linkedin.com/in/siva-narayana-reddy</a>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone-alt"></i> +91 8309763914
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i> Bengaluru, India
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <div class="footer-note">
+    ✦ designed for Nimblix Technologies ✦ Java Full Stack Portfolio ✦
+  </div>
+</div>
+
+<!-- Deployment hint -->
+<div style="text-align: center; margin-top: 1.2rem; color: #a1adff; font-size:0.95rem;">
+  <i class="fas fa-rocket"></i> Deploy with GitHub Pages, Netlify or Vercel
+</div>
+
+<!-- Navigation + response for each option -->
+<script>
+  (function() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = {
+      home: document.getElementById('home-section'),
+      about: document.getElementById('about-section'),
+      skills: document.getElementById('skills-section'),
+      projects: document.getElementById('projects-section'),
+      resume: document.getElementById('resume-section'),
+      contact: document.getElementById('contact-section')
+    };
+
+    function showSection(sectionId) {
+      Object.values(sections).forEach(sec => sec.classList.remove('active-section'));
+      navLinks.forEach(link => link.classList.remove('active-link'));
+
+      if (sections[sectionId]) sections[sectionId].classList.add('active-section');
+
+      navLinks.forEach(link => {
+        if (link.dataset.target === sectionId) {
+          link.classList.add('active-link');
+        }
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.target;
+        let responseMessage = '';
+        switch (targetId) {
+          case 'home': responseMessage = '🏠 Home: Welcome to my portfolio.'; break;
+          case 'about': responseMessage = '👤 About: Background, education, objective.'; break;
+          case 'skills': responseMessage = '⚙️ Skills: Java, Web, Databases, Tools.'; break;
+          case 'projects': responseMessage = '💻 Projects: Hospital, E-commerce, Bank, Employee.'; break;
+          case 'resume': responseMessage = '📄 Resume: You can download my CV (click the button).'; break;
+          case 'contact': responseMessage = '📞 Contact: Email (big), LinkedIn, phone, Bengaluru.'; break;
+          default: responseMessage = 'Welcome.';
+        }
+        alert(responseMessage);
+        showSection(targetId);
+      });
+    });
+
+    showSection('home');
+  })();
+</script>
+</body>
+</html>
